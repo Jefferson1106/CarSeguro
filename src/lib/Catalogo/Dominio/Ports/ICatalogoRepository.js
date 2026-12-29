@@ -1,0 +1,2 @@
+class ICatalogoRepository { async nextId(grupo, min, max) { throw new Error('No implementado'); } async save(catalogo) { throw new Error('No implementado'); } async findAll() { throw new Error('No implementado'); } async findById(id) { throw new Error('No implementado'); } async update(id, catalogo) { throw new Error('No implementado'); } async deleteById(id) { throw new Error('No implementado'); } }
+module.exports = ICatalogoRepository;

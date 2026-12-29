@@ -8,9 +8,13 @@ function buildApp() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
+  require('./lib/Catalogo/Infraestructura/http')(app);
+  require('./lib/Usuario/Infraestructura/http')(app);
+
   app.use((req, res) => res.status(404).json({ message: "Ruta no encontrada" }));
 
   app.use((err, req, res, next) => {
+    if (err.code === 11000) return res.status(409).json({ message: 'Ya existe un registro con ese identificador o valor unico' });
     console.error(err);
     res.status(err.statusCode || 500).json({
       message: err.message || "Error interno del servidor",

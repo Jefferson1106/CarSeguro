@@ -4,8 +4,9 @@
 
 const entero = ["int", "long"];
 
-// Referencia a catalogos: el prefijo del código indica el grupo y la base lo comprueba
-const refCatalogo = (grupo) => ({ bsonType: "string", pattern: `^${grupo}_[a-z0-9_]+$` });
+
+const rangosCatalogo = { rol: [1, 999], accion: [1000, 1999], estado: [2000, 2999], tipo: [3000, 3999], componente: [4000, 4999] };
+const refCatalogo = (grupo) => ({ bsonType: 'int', minimum: rangosCatalogo[grupo][0], maximum: rangosCatalogo[grupo][1] });
 
 // Comprueba que un arreglo no repita la pareja componente + acción
 const sinParejasRepetidas = (campo) => ({
@@ -27,8 +28,7 @@ db.createCollection("catalogos", {
     bsonType: "object",
     required: ["_id", "nombre", "activo"],
     properties: {
-      _id:    { bsonType: "string",
-                pattern: "^(rol|componente|accion|estado|tipo)_[a-z0-9_]+$" },
+      _id: { bsonType: "int", minimum: 1, maximum: 4999 },
       nombre: { bsonType: "string", minLength: 1 },
       activo: { bsonType: "bool" }
     }
@@ -137,9 +137,9 @@ db.createCollection("visitas_taller", {
       },
       // Una visita confirmada exige clave, fecha de confirmación y al menos un servicio
       oneOf: [
-        { properties: { id_estado: { enum: ["estado_borrador"] } },
+        { properties: { id_estado: { enum: [NumberInt(2000)] } },
           not: { required: ["confirmada_en"] } },
-        { properties: { id_estado: { enum: ["estado_confirmada"] },
+        { properties: { id_estado: { enum: [NumberInt(2001)] },
                         servicios: { minItems: 1 } },
           required: ["clave_confirmacion", "confirmada_en"] }
       ]
@@ -198,7 +198,7 @@ db.createView("v_tablero", "vehiculos", [
   { $lookup: {
       from: "visitas_taller", let: { v: "$_id" }, as: "ultimos",
       pipeline: [
-        { $match: { id_estado: "estado_confirmada", $expr: { $eq: ["$id_vehiculo", "$$v"] } } },
+        { $match: { id_estado: NumberInt(2001), $expr: { $eq: ["$id_vehiculo", "$$v"] } } },
         { $sort: { fecha: -1, _id: -1 } },
         { $unwind: "$servicios" },
         { $group: { _id: { c: "$servicios.id_componente", a: "$servicios.id_accion" },
@@ -256,24 +256,24 @@ db.createView("v_tablero", "vehiculos", [
 
 // ---------- Catálogo inicial ----------
 db.catalogos.insertMany([
-  { _id: "rol_taller",                 nombre: "Taller",             activo: true },
-  { _id: "rol_admin",                  nombre: "Administrador",        activo: true },
-  { _id: "rol_cliente",                nombre: "Cliente",            activo: true },
-  { _id: "accion_revision",            nombre: "Revisión",           activo: true },
-  { _id: "accion_reemplazo",           nombre: "Reemplazo",          activo: true },
-  { _id: "estado_borrador",            nombre: "Borrador",           activo: true },
-  { _id: "estado_confirmada",          nombre: "Confirmada",         activo: true },
-  { _id: "tipo_preventivo",            nombre: "Preventivo",         activo: true },
-  { _id: "tipo_correctivo",            nombre: "Correctivo",         activo: true },
-  { _id: "componente_aceite_motor",    nombre: "Aceite de motor",    activo: true },
-  { _id: "componente_filtro_aceite",   nombre: "Filtro de aceite",   activo: true },
-  { _id: "componente_filtro_aire",     nombre: "Filtro de aire",     activo: true },
-  { _id: "componente_bujias",          nombre: "Bujías",             activo: true },
-  { _id: "componente_pastillas_freno", nombre: "Pastillas de freno", activo: true },
-  { _id: "componente_liquido_frenos",  nombre: "Líquido de frenos",  activo: true },
-  { _id: "componente_refrigerante",    nombre: "Refrigerante",       activo: true },
-  { _id: "componente_bateria",         nombre: "Batería",            activo: true },
-  { _id: "componente_neumaticos",      nombre: "Neumáticos",         activo: true }
+  { _id: NumberInt(1),                 nombre: "Taller",             activo: true },
+  { _id: NumberInt(2),                  nombre: "Administrador",        activo: true },
+  { _id: NumberInt(3),                nombre: "Cliente",            activo: true },
+  { _id: NumberInt(1000),            nombre: "Revisión",           activo: true },
+  { _id: NumberInt(1001),           nombre: "Reemplazo",          activo: true },
+  { _id: NumberInt(2000),            nombre: "Borrador",           activo: true },
+  { _id: NumberInt(2001),          nombre: "Confirmada",         activo: true },
+  { _id: NumberInt(3000),            nombre: "Preventivo",         activo: true },
+  { _id: NumberInt(3001),            nombre: "Correctivo",         activo: true },
+  { _id: NumberInt(4000),    nombre: "Aceite de motor",    activo: true },
+  { _id: NumberInt(4001),   nombre: "Filtro de aceite",   activo: true },
+  { _id: NumberInt(4002),     nombre: "Filtro de aire",     activo: true },
+  { _id: NumberInt(4003),          nombre: "Bujías",             activo: true },
+  { _id: NumberInt(4004), nombre: "Pastillas de freno", activo: true },
+  { _id: NumberInt(4005),  nombre: "Líquido de frenos",  activo: true },
+  { _id: NumberInt(4006),    nombre: "Refrigerante",       activo: true },
+  { _id: NumberInt(4007),         nombre: "Batería",            activo: true },
+  { _id: NumberInt(4008),      nombre: "Neumáticos",         activo: true }
 ]);
 
 print("Base creada: " + db.getName());

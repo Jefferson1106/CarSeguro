@@ -1,0 +1,2 @@
+class IUsuarioRepository { async save(usuario) { throw new Error('No implementado'); } async findAll() { throw new Error('No implementado'); } async findById(id) { throw new Error('No implementado'); } async update(id, usuario) { throw new Error('No implementado'); } async deleteById(id) { throw new Error('No implementado'); } async rolExiste(id) { throw new Error('No implementado'); } }
+module.exports = IUsuarioRepository;
