@@ -1,4 +1,4 @@
-function validarId(id) { if (!/^[0-9a-fA-F]{24}$/.test(id)) throw Object.assign(new Error('ID de usuario invalido'), { statusCode: 400 }); return id; }
+function validarId(id) { if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) throw Object.assign(new Error('ID de usuario invalido'), { statusCode: 400 }); return Number(id); }
 class UsuarioController {
   constructor(casos) { this.casos = casos; }
   crear = async (req,res,next) => { try { res.status(201).json(await this.casos.crear.ejecutar(req.body)); } catch (e) { next(e); } };

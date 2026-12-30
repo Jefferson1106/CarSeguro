@@ -14,6 +14,8 @@ function buildApp() {
   app.use((req, res) => res.status(404).json({ message: "Ruta no encontrada" }));
 
   app.use((err, req, res, next) => {
+    if (err.code === '23503') return res.status(409).json({ message: 'El registro esta relacionado con otros datos o la referencia no existe' });
+    if (err.code === '23505') return res.status(409).json({ message: 'Ya existe un registro con ese identificador o valor unico' });
     if (err.code === 11000) return res.status(409).json({ message: 'Ya existe un registro con ese identificador o valor unico' });
     console.error(err);
     res.status(err.statusCode || 500).json({
