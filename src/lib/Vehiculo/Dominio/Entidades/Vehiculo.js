@@ -2,8 +2,8 @@ class Vehiculo {
   constructor({ id_propietario, placa, numero_chasis, marca, modelo, anio }) {
     const error = (mensaje) => Object.assign(new Error(mensaje), { statusCode: 400 });
 
-    if (typeof id_propietario !== 'string' || !/^[0-9a-fA-F]{24}$/.test(id_propietario)) {
-      throw error('El id_propietario es invalido');
+    if (!Number.isInteger(id_propietario) || id_propietario < 1 || id_propietario > 2147483647) {
+      throw error('El id_propietario debe ser un entero positivo valido');
     }
 
     // Primero se normaliza y después se valida: " abc-123 " pasa a "ABC-123"
@@ -38,7 +38,7 @@ class Vehiculo {
       anio,
     });
 
-    // Si no vino, el campo no debe existir: MongoDB guardaria undefined como null
+    // Solo se incluye el numero de chasis cuando fue proporcionado.
     if (numero_chasis !== undefined) {
       this.numero_chasis = numero_chasis.trim();
     }
