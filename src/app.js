@@ -10,6 +10,7 @@ function buildApp() {
 
   require('./lib/Catalogo/Infraestructura/http')(app);
   require('./lib/Usuario/Infraestructura/http')(app);
+  require('./lib/Vehiculo/Infraestructura/http')(app);
 
   app.use((req, res) => res.status(404).json({ message: "Ruta no encontrada" }));
 

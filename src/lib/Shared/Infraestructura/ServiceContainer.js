@@ -12,4 +12,23 @@ function crearControladorUsuario() {
   const repo = new Repo();
   return new Controller({ crear: new (require('../../Usuario/Aplicacion/CrearUsuario'))(repo), listar: new (require('../../Usuario/Aplicacion/ListarUsuarios'))(repo), obtener: new (require('../../Usuario/Aplicacion/ObtenerUsuarioPorId'))(repo), actualizar: new (require('../../Usuario/Aplicacion/ActualizarUsuario'))(repo), eliminar: new (require('../../Usuario/Aplicacion/EliminarUsuario'))(repo) });
 }
-module.exports = { crearControladorCatalogo, crearControladorUsuario };
+function crearControladorVehiculo() {
+  const Repo = require('../../Vehiculo/Infraestructura/VehiculoRepositoryPostgres');
+  const Controller = require('../../Vehiculo/Infraestructura/http/VehiculoController');
+  const CrearVehiculo = require('../../Vehiculo/Aplicacion/CrearVehiculo');
+  const ListarVehiculos = require('../../Vehiculo/Aplicacion/ListarVehiculos');
+  const ObtenerVehiculoPorId = require('../../Vehiculo/Aplicacion/ObtenerVehiculoPorId');
+  const ActualizarVehiculo = require('../../Vehiculo/Aplicacion/ActualizarVehiculo');
+  const ArchivarVehiculo = require('../../Vehiculo/Aplicacion/ArchivarVehiculo');
+
+  const repo = new Repo();
+  return new Controller({
+    crear: new CrearVehiculo(repo),
+    listar: new ListarVehiculos(repo),
+    obtener: new ObtenerVehiculoPorId(repo),
+    actualizar: new ActualizarVehiculo(repo),
+    archivar: new ArchivarVehiculo(repo),
+  });
+}
+
+module.exports = { crearControladorCatalogo, crearControladorUsuario, crearControladorVehiculo };
